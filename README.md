@@ -1,74 +1,35 @@
-# Weather Analysis of Telangana State 
+# Telangana Open Data | Weather Analytics
 
-## Description
-This project involves scraping, analyzing, and modeling weather conditions across the entire state. The goal is to uncover patterns, predict future weather, and provide actionable insights.
+An independent data science portfolio project using public weather observations from the Telangana State Development Planning Society. The bundled CSV is named `ts_weatherdata_2023-25.csv`; the notebooks determine actual date coverage from the file.
 
-## Table of Contents
-- [Project Objectives](#project-objectives)
-- [Data Collection](#data-collection)
-- [Data Exploration and Cleaning](#data-exploration-and-cleaning)
-- [Feature Engineering](#feature-engineering)
-- [Exploratory Data Analysis](#exploratory-data-analysis)
-- [Modeling](#modeling)
-- [Model Evaluation and Tuning](#model-evaluation-and-tuning)
-- [Deployment and Automation](#deployment-and-automation)
-- [Documentation](#documentation)
-- [Reporting and Presentation](#reporting-and-presentation)
-- [License](#license)
+## Analysis workflow
 
-## Project Objectives
-- Identify weather patterns and trends.
-- Predict future weather conditions using machine learning models.
+- [Data collection](weather_analysis_notebooks/webscrape.ipynb): original historical scraping notebook.
+- [Data quality and cleaning](weather_analysis_notebooks/data_exploration_and_cleaning.ipynb): schema normalization, duplicate detection, missing values and measurement validation.
+- [Exploratory analysis](weather_analysis_notebooks/EDA.ipynb): reporting coverage, district comparisons, seasonality, rainfall and temperature trends.
+- [Forecasting experiment](weather_analysis_notebooks/Modeling.ipynb): next-day maximum temperature benchmark, comparing persistence and random forest using chronological validation and a held-out test set.
 
-## Data Collection
-- **Source:** Telangana Open Data Website
-- **Scraping Tool:** Python with BeautifulSoup and Requests [find the scraping process notebook here](weather_analysis_notebooks/webscrape.ipynb)
-- **Data Details:** 
-                Organisation: Telangana State Development Planning Society
+Shared cleaning and aggregation functions are in [weather_analysis.py](weather_analysis.py).
 
-                Data available from 01-01-2023 to 30-06-2024
+## Reproduce locally
 
-                This dataset provides information about the cumulative rainfall, minimum & maximum temperature, humidity & wind speed across 
-                all weather stations in the state of Telangana
+```bash
+git clone https://github.com/rajgolepu/TELANGANA_OPENDATA_ANALYSIS.git
+cd TELANGANA_OPENDATA_ANALYSIS
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+jupyter lab
+```
 
-                Metadata: 
+Run cleaning, EDA and modeling notebooks in that order. Generated CSV summaries and forecast metrics are written to the ignored `outputs/` directory. The original data collection notebook is historical and is not required to reproduce analysis from the bundled CSV.
 
-                'District': Name of the district,
-                'Mandal': Name of the Mandal,
-                'Date': Date in yyyy-mm-dd format,
-                'Rainfall (mm)': Cumulative Rainfall in mm, 
-                'temp_min (⁰C)': Minimum Temperature in celcius,
-                'temp_max (⁰C)': Maximum Temperature in celcius,
-                'humidity_min (%)':Minimum Humidity %, 
-                'humidity_max (%)': Maximum Humidity %,
-                'wind_speed_min (Kmph)': Minimum Wind Speed in kmph,
-                'wind_speed_max (Kmph)': Maximum Wind Speed in kmph. 
-    [to find out more about the original data click here](https://data.telangana.gov.in/)
+## Methodology and limitations
 
-## Data Exploration and Cleaning
-- Initial analysis and cleaning steps are documented in [find the notebook here](weather_analysis_notebooks/data_exploration_and_cleaning.ipynb).
+Daily summaries weight reporting mandals equally within districts, then districts equally within the state. They are not area-weighted estimates. Missing observations are not treated as zero, and incomplete months are flagged. Forecast features use only data available at the forecast origin, with chronological holdout and persistence comparison.
 
-## Feature Engineering
-- Created features such as "season" and "temperature difference" to enhance model performance.
+The new analysis code is committed without executed results; run the notebooks to obtain actual metrics and figures. No accuracy claim is made. The forecast is an educational historical experiment, not an operational weather advisory.
 
-## Exploratory Data Analysis
-- Visualizations and insights are provided in [notebooks/EDA.ipynb](weather_analysis_notebooks/EDA.ipynb)
+Data source: [Telangana Open Data](https://data.telangana.gov.in/).
 
-## Modeling
-- Models used: ARIMA, Random Forest, XGBoost
-- Details of model training and validation are in [notebooks/Modeling.ipynb](weather_analysis_notebooks/Modeling.ipynb).
-
-## Model Evaluation and Tuning
-- Hyperparameter tuning and evaluation metrics are discussed in [notebooks/Modeling.ipynb](weather_analysis_notebooks/Modeling.ipynb).
-## Deployment and Automation
-- **Scripts:** Automated data scraping is handled by [find the scraping process notebook here](weather_analysis_notebooks/webscrape.ipynb)
-- **Deployment:** yet to be added
-
-## Documentation
-- Code comments and Jupyter Notebooks provide detailed explanations.
-
-## Reporting and Presentation
-- Final report and visualizations are available in `YET TO BE ADDED`.
-
-## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Code license: MIT (see LICENSE); source data remains subject to its original provider's terms.
